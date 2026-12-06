@@ -1,0 +1,328 @@
+{
+  "data_quality": {
+    "train_rows": 10714,
+    "test_rows": 14498,
+    "time_series_rows": 10714,
+    "training_diuresis_filled_from_time_series": 716,
+    "training_diuresis_baseline_mismatches": 0,
+    "training_missing_by_column_before_diuresis_fill": {
+      "people_ID": 0,
+      "Region": 0,
+      "Gender": 0,
+      "Designation": 0,
+      "Name": 20,
+      "Married": 0,
+      "Children": 311,
+      "Occupation": 747,
+      "Mode_transport": 3,
+      "cases/1M": 0,
+      "Deaths/1M": 0,
+      "comorbidity": 2863,
+      "Age": 0,
+      "Coma score": 0,
+      "Pulmonary score": 0,
+      "cardiological pressure": 97,
+      "Diuresis": 716,
+      "Platelets": 924,
+      "HBB": 16,
+      "d-dimer": 1114,
+      "Heart rate": 1114,
+      "HDL cholesterol": 35,
+      "Charlson Index": 0,
+      "Blood Glucose": 0,
+      "Insurance": 1090,
+      "salary": 0,
+      "FT/month": 723,
+      "Infect_Prob": 0
+    },
+    "test_missing_by_column": {
+      "people_ID": 0,
+      "Region": 0,
+      "Gender": 0,
+      "Designation": 0,
+      "Name": 32,
+      "Married": 0,
+      "Children": 0,
+      "Occupation": 0,
+      "Mode_transport": 0,
+      "cases/1M": 0,
+      "Deaths/1M": 0,
+      "comorbidity": 3550,
+      "Age": 0,
+      "Coma score": 0,
+      "Pulmonary score": 0,
+      "cardiological pressure": 0,
+      "Diuresis": 0,
+      "Platelets": 0,
+      "HBB": 0,
+      "d-dimer": 0,
+      "Heart rate": 0,
+      "HDL cholesterol": 0,
+      "Charlson Index": 0,
+      "Blood Glucose": 0,
+      "Insurance": 0,
+      "salary": 0,
+      "FT/month": 0
+    },
+    "target_range": [
+      29.2896,
+      97.632
+    ],
+    "train_baseline_diuresis_range": [
+      110.0,
+      450.0
+    ],
+    "feature_definitions_rows": 28
+  },
+  "seed": 20200320,
+  "validation_people": 2143,
+  "features": [
+    "Region",
+    "Gender",
+    "Designation",
+    "Married",
+    "Children",
+    "Occupation",
+    "Mode_transport",
+    "cases/1M",
+    "Deaths/1M",
+    "comorbidity",
+    "Age",
+    "Coma score",
+    "Pulmonary score",
+    "cardiological pressure",
+    "Diuresis",
+    "Platelets",
+    "HBB",
+    "d-dimer",
+    "Heart rate",
+    "HDL cholesterol",
+    "Charlson Index",
+    "Blood Glucose",
+    "Insurance",
+    "salary",
+    "FT/month"
+  ],
+  "excluded_features": [
+    "people_ID",
+    "Name"
+  ],
+  "infection_inner_tuning_percentage_points": {
+    "elastic_net": [
+      {
+        "config": {
+          "alpha": 0.05,
+          "l1_ratio": 0.2
+        },
+        "mae": 4.537230731132948,
+        "rmse": 8.879025966436222
+      },
+      {
+        "config": {
+          "alpha": 0.15,
+          "l1_ratio": 0.2
+        },
+        "mae": 4.51733069562407,
+        "rmse": 8.877663093162903
+      },
+      {
+        "config": {
+          "alpha": 0.5,
+          "l1_ratio": 0.2
+        },
+        "mae": 4.620139480383267,
+        "rmse": 8.921189441005854
+      }
+    ],
+    "boosted_trees": [
+      {
+        "config": {
+          "rounds": 80,
+          "learning_rate": 0.07,
+          "depth": 2
+        },
+        "mae": 4.060771613250181,
+        "rmse": 8.746301124911609
+      },
+      {
+        "config": {
+          "rounds": 120,
+          "learning_rate": 0.07,
+          "depth": 2
+        },
+        "mae": 4.012809336403,
+        "rmse": 8.741189896958408
+      },
+      {
+        "config": {
+          "rounds": 100,
+          "learning_rate": 0.07,
+          "depth": 3
+        },
+        "mae": 3.8536646704001734,
+        "rmse": 8.759409237675063
+      }
+    ]
+  },
+  "infection_validation_percentage_points": {
+    "mean_target": {
+      "mae": 6.8430323731184455,
+      "rmse": 10.569021483760924
+    },
+    "elastic_net": {
+      "mae": 4.6612727127672375,
+      "rmse": 9.301895270359761
+    },
+    "boosted_trees": {
+      "mae": 3.988882670734413,
+      "rmse": 9.064916967769177
+    }
+  },
+  "selected_infection_model": "boosted_trees",
+  "selected_infection_config": {
+    "rounds": 120,
+    "learning_rate": 0.07,
+    "depth": 2
+  },
+  "selected_model_ablations": {
+    "without_diuresis": {
+      "mae": 3.984913310649026,
+      "rmse": 9.072141302328443
+    },
+    "without_designation": {
+      "mae": 3.988882670734413,
+      "rmse": 9.064916967769177
+    }
+  },
+  "selected_model_group_errors": {
+    "Gender": {
+      "Female": {
+        "n": 1082,
+        "mae": 3.81040209947002,
+        "rmse": 8.921579550743505
+      },
+      "Male": {
+        "n": 1061,
+        "mae": 4.17089584520008,
+        "rmse": 9.208793936395073
+      }
+    },
+    "Region": {
+      "Bengaluru": {
+        "n": 497,
+        "mae": 4.705628363581914,
+        "rmse": 9.470591310220884
+      },
+      "Bhubaneshwar": {
+        "n": 489,
+        "mae": 4.098638010070278,
+        "rmse": 9.474324158294356
+      },
+      "Chandigarh": {
+        "n": 519,
+        "mae": 3.3250603706453625,
+        "rmse": 8.447489217669427
+      },
+      "Chennai": {
+        "n": 542,
+        "mae": 3.7632224966960552,
+        "rmse": 8.65505611095321
+      },
+      "Delhi": {
+        "n": 96,
+        "mae": 4.58199327276109,
+        "rmse": 10.200107243692736
+      }
+    }
+  },
+  "diuresis_validation_ml_per_day": {
+    "pooled_recursive_26": {
+      "mae": 3.574021796904379,
+      "rmse": 4.394047596296252
+    },
+    "direct_baseline_to_26": {
+      "mae": 3.5554283220020264,
+      "rmse": 4.36726963653893
+    }
+  },
+  "recursive_forecast_error_by_baseline_band": {
+    "(109.999, 195.0]": {
+      "mae": 3.4820913109733937,
+      "rmse": 4.2907755722379655
+    },
+    "(195.0, 278.0]": {
+      "mae": 3.654397174826812,
+      "rmse": 4.461652312427199
+    },
+    "(278.0, 365.0]": {
+      "mae": 3.58498373831742,
+      "rmse": 4.401948688766106
+    },
+    "(365.0, 450.0]": {
+      "mae": 3.5746205383739085,
+      "rmse": 4.420239592699432
+    }
+  },
+  "forecast_model_coefficients": [
+    15.158161496269035,
+    1.1989958218569048,
+    0.4565272652131985,
+    0.0003003814497035684,
+    -0.14974557145320966
+  ],
+  "forecast_27_range_ml_per_day": [
+    586.0668122674836,
+    1803.615180320725
+  ],
+  "forecast_daily_ranges_ml_per_day": {
+    "2020-03-21": [
+      147.04770190052855,
+      554.7062813318762
+    ],
+    "2020-03-22": [
+      191.81869378429485,
+      680.7220803416756
+    ],
+    "2020-03-23": [
+      245.5772836969395,
+      832.0641164869684
+    ],
+    "2020-03-24": [
+      309.84747082590144,
+      1013.5712422104318
+    ],
+    "2020-03-25": [
+      386.46645407695013,
+      1231.0738579749432
+    ],
+    "2020-03-26": [
+      477.64925903080854,
+      1491.5985293959754
+    ],
+    "2020-03-27": [
+      586.0668122674836,
+      1803.615180320725
+    ]
+  },
+  "forecast_27_outside_infection_training_diuresis_range": 14498,
+  "prediction_20_range": [
+    44.46864369143209,
+    69.44216788831254
+  ],
+  "prediction_27_range": [
+    44.93707551698881,
+    68.14999551635087
+  ],
+  "prediction_20_clipped": 0,
+  "prediction_27_clipped": 0,
+  "libraries": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "3.0.1"
+  },
+  "limitations": [
+    "No observed 27 March infection labels are supplied.",
+    "Only diuresis is updated for 27 March; all other inputs are carried forward.",
+    "Shallow gradient boosted trees are a CatBoost fallback because CatBoost could not be installed."
+  ]
+}

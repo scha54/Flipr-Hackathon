@@ -14,7 +14,7 @@
 - [x] Create a fixed person-level train/validation split and a mean-target reference prediction.
 - [x] Build an Elastic Net preprocessing and regression pipeline.
 - [x] Build a self-contained boosted-tree regression pipeline using the same split.
-- [ ] Add the planned CatBoost pipeline when the package becomes available; installation from both configured and public indexes failed in this environment.
+- [x] Add the planned CatBoost pipeline (`CatBoostPreprocessor` + `CatBoostCandidate`) and include it in tuning, validation, and model serialization.
 - [x] Tune within the training partition and compare held-out MAE, RMSE, residuals, and group-level error.
 - [x] Test the effect of including diuresis and `Designation`; select and save the model with its fitted preprocessing.
 
